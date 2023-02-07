@@ -18,7 +18,7 @@ public class Person {
 
     protected String Name;
 
-    protected String phonenum;
+    protected String phoneNo;
 
     public boolean verifyLogin(String string){
         Connect db = new Connect();

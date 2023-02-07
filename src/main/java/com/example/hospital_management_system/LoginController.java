@@ -50,7 +50,6 @@ public class LoginController implements Initializable {
             verifyNurse(event);
             verifyReceptionist(event);
             verifyFinance(event);
-            System.out.println("Verified!");
         }
         else {
             errorMessege.setText("Please Choose a role!");
@@ -75,11 +74,11 @@ public class LoginController implements Initializable {
           
 
        public void verifyPatient(ActionEvent event) throws IOException{
-        boolean loginverified = !loginUsername.getText().isBlank() && !loginPassword.getText().isBlank(); 
+        boolean loginVerified = !loginUsername.getText().isBlank() && !loginPassword.getText().isBlank();
         String  username = loginUsername.getText(),
                 password = loginPassword.getText();
 
-           if(loginverified){
+           if(loginVerified){
                Patient patient = new Patient(username, password);
                if(patient.verifyLogin(patient.getPatientlogin())){
                    roleLogin("Patient", event, MainController.PatientPage);
@@ -157,7 +156,7 @@ public class LoginController implements Initializable {
 
            if(loginverified){
                Finance finance = new Finance(username, password);
-               if(finance.verifyLogin(finance.getFinancelogin())){
+               if(finance.verifyLogin(finance.getFinanceLogin())){
                    roleLogin("Finance", event, MainController.FinancePage);
                }
                else{

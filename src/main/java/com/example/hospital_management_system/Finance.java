@@ -20,7 +20,7 @@ public class Finance extends Person{
         super(financeUsername);
         this.Name = Name;
         this.financeId = financeID;
-        this.phonenum = phonenum;
+        this.phoneNo = phoneNo;
 
     }
     Finance(){}
@@ -29,11 +29,11 @@ public class Finance extends Person{
     private String viewDoctors = "SELECT * FROM Doctor ";
 
     
-    private String financelogin =  "SELECT count(1) FROM Finance WHERE financeUsername = '" 
+    private String financeLogin =  "SELECT count(1) FROM Finance WHERE financeUsername = '"
     + Person.username + "' AND financePassword = '" + this.password + "'";
 
-    public String getFinancelogin() {
-        return financelogin;
+    public String getFinanceLogin() {
+        return financeLogin;
     }
     public boolean FinanceCreateAccount(String financeID, 
                                     String financeName, 
@@ -80,8 +80,8 @@ public class Finance extends Person{
     public void setViewDoctors(String viewDoctors) {
         this.viewDoctors = viewDoctors;
     }
-    public void setFinancelogin(String financelogin) {
-        this.financelogin = financelogin;
+    public void setFinanceLogin(String financeLogin) {
+        this.financeLogin = financeLogin;
     }
 
 

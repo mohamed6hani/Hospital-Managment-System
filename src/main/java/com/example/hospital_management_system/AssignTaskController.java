@@ -37,8 +37,8 @@ public class AssignTaskController implements Initializable{
     private DatePicker deadline;
 
     public void assign() {
-        Boolean NurseUsername_isEmpty = Nurse_Username.getText().isBlank();
-        Boolean TheTask_isEmpty = TheTask.getText().isBlank();
+        boolean NurseUsername_isEmpty = Nurse_Username.getText().isBlank();
+        boolean TheTask_isEmpty = TheTask.getText().isBlank();
         LocalDate deadline_isEmpty = deadline.getValue();
 
         if (NurseUsername_isEmpty){

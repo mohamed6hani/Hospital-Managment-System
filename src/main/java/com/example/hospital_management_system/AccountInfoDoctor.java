@@ -38,7 +38,6 @@ public class AccountInfoDoctor implements Initializable{
 
     public void getData(){
         try {
-            // String sql = "SELECT * FROM Doctor WHERE doctorUsername = 'test'";
             String sql = "SELECT * FROM doctor WHERE doctorUsername = '" + Person.username + "'";
             Connect con = new Connect();
             Connection conn = con.getConnection();

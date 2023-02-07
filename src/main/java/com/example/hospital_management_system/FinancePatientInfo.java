@@ -7,7 +7,7 @@ import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
 
-public class FinacePatientInfo implements Initializable{
+public class FinancePatientInfo implements Initializable{
 
     public void switchToFinance(ActionEvent event) throws NullPointerException, IOException {
         MainController.switchFunction(event, MainController.FinancePage);

@@ -29,8 +29,8 @@ public class ReceptionistAppointmentReservation implements Initializable {
     public DatePicker DatePicker;
 
     public void Reserve() {
-        Boolean PatientUsername_isEmpty = PatientUsername.getText().isBlank();
-        Boolean DoctorUsername_isEmpty = DoctorUsername.getText().isBlank();
+        boolean PatientUsername_isEmpty = PatientUsername.getText().isBlank();
+        boolean DoctorUsername_isEmpty = DoctorUsername.getText().isBlank();
         LocalDate DatePicker_isEmpty = DatePicker.getValue();
 
         if (PatientUsername_isEmpty){

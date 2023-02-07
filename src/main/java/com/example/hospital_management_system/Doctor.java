@@ -9,7 +9,7 @@ public class Doctor extends Person{
     }
     Doctor(){}
 
-    private String doctorlogin =  "SELECT count(1) FROM Doctor WHERE doctorUsername = '" 
+    private final String doctorlogin =  "SELECT count(1) FROM Doctor WHERE doctorUsername = '"
     + Person.username + "' AND doctorPassword = '" + this.password + "'";
 
     public String getDoctorlogin() {
@@ -30,8 +30,9 @@ public class Doctor extends Person{
         Connection con = db.getConnection();
         try{
 
-            String doctorCreateAcc = "INSERT INTO hospital.Doctor VALUES (" + doctorID + ", '" + specialize + "', '" + doctorName + "', '" + gender + "', '" + doctorEmail + "', '" + 
-            doctorUsername + "', '" + doctorPassword + "', " + doctorPhoneNo + ", " + doctorSalary + ")";
+            String doctorCreateAcc = "INSERT INTO hospital.Doctor VALUES (" + doctorID + ", '" + specialize + "', '"
+                    + doctorName + "', '" + gender + "', '" + doctorEmail + "', '" + doctorUsername + "', '"
+                    + doctorPassword + "', " + doctorPhoneNo + ", " + doctorSalary + ")";
             Statement stmt = con.createStatement();
             stmt.executeUpdate(doctorCreateAcc);
             return true;
