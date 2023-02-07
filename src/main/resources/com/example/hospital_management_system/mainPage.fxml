@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="733.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hospital_management_system.MainController">
+   <AnchorPane prefHeight="404.0" prefWidth="600.0">
+      <ImageView fitHeight="400.0" fitWidth="742.0">
+         <Image url="@../Pics/istockphoto.jpg" />
+      </ImageView>
+      <Button layoutX="280.0" layoutY="314.0" mnemonicParsing="false" onAction="#switchToLogin" prefHeight="41.0" prefWidth="182.0" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-border-color: black; -fx-background-color: #44b7e4;" text="Get Started">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
+   </AnchorPane>
+</VBox>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hospital_management_system.AccountInfoDoctor">
+   <children>
+      <ImageView fitHeight="400.0" fitWidth="600.0">
+         <image>
+            <Image url="@../Pics/waveblu.jpg" />
+         </image>
+      </ImageView>
+      <Label layoutX="43.0" layoutY="20.0" prefHeight="27.0" prefWidth="181.0" text="Account Info Doctor">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Label>
+      <Button layoutX="25.0" layoutY="358.0" mnemonicParsing="false" onAction="#switchToDoctorPage" prefHeight="28.0" prefWidth="70.0" style="-fx-border-color: black; -fx-background-color: #44b7e4;" text="Back">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+      <Label layoutX="28.0" layoutY="103.0" text="Name: ">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="doctorName" layoutX="81.0" layoutY="103.0" text="Doctor's Name">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="31.0" layoutY="139.0" text="Gender: ">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="gender" layoutX="95.0" layoutY="139.0" text="Doctor's Gender">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="30.0" layoutY="180.0" text="Specialize:">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="specialize" layoutX="114.0" layoutY="180.0" text="Doctor's Specialization">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="30.0" layoutY="219.0" text="Salary: ">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="doctorSalary" layoutX="84.0" layoutY="219.0" text="Doctor's Salary Balance">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="30.0" layoutY="259.0" text="Phone Number: ">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="doctorPhoneNo" layoutX="147.0" layoutY="259.0" text="Doctor's Phone Number">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="30.0" layoutY="298.0" text="Username: ">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="doctorUsername" layoutX="111.0" layoutY="298.0" text="Doctor's Username">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="31.0" layoutY="75.0" text="ID:">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="doctorID" layoutX="84.0" layoutY="75.0" text="Doctor's ID">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Button layoutX="495.0" layoutY="358.0" mnemonicParsing="false" onAction="#getData" prefHeight="28.0" prefWidth="70.0" style="-fx-border-color: black; -fx-background-color: #44b7e4;" text="Show">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>
