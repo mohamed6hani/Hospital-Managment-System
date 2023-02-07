@@ -45,12 +45,12 @@ public class LoginController implements Initializable {
     public void Login(ActionEvent event) throws NullPointerException, IOException{
         if (role.getValue() != null) {
             errorMessege.setOpacity(0);
-
             verifyPatient(event);
             verifyDoctor(event);
             verifyNurse(event);
             verifyReceptionist(event);
             verifyFinance(event);
+            System.out.println("Verified!");
         }
         else {
             errorMessege.setText("Please Choose a role!");
