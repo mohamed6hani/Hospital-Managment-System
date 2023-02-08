@@ -11,12 +11,14 @@ import java.net.URL;
 import java.util.*;
 
 public class LoginController implements Initializable {
+
+    @FXML
+    public ProgressBar progressBar;
     @FXML
     public Label roleL;
     @FXML
     public Label errorMessege;
     @FXML
-
     ChoiceBox<String> role;
 
     @FXML
@@ -42,14 +44,28 @@ public class LoginController implements Initializable {
                 }
         }
 
-    public void Login(ActionEvent event) throws NullPointerException, IOException{
+    public void verified(ActionEvent event) throws NullPointerException, IOException{
+        verifyPatient(event);
+        verifyDoctor(event);
+        verifyNurse(event);
+        verifyReceptionist(event);
+        verifyFinance(event);
+    }
+    public void setProgressBar(float sec) throws InterruptedException {
+        int loop = 10;
+        long second = (long) (sec * 100);
+        for (float i = 0; i <= loop; i++){
+            Thread.sleep(second);
+            float n = i / 10;
+//            System.out.println("progressBar.setProgress(" + n + ")");
+            progressBar.setProgress(n);
+        }
+    }
+    public void Login(ActionEvent event) throws NullPointerException, IOException, InterruptedException {
         if (role.getValue() != null) {
             errorMessege.setOpacity(0);
-            verifyPatient(event);
-            verifyDoctor(event);
-            verifyNurse(event);
-            verifyReceptionist(event);
-            verifyFinance(event);
+            setProgressBar(1);
+            verified(event);
         }
         else {
             errorMessege.setText("Please Choose a role!");

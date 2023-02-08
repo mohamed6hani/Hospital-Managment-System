@@ -25,9 +25,6 @@ public class ReceptionInfoPage implements Initializable {
         MainController.switchFunction(event, MainController.ReceptionistPage);
     }
 
-    public void PatientInfoReception(ActionEvent event) throws IOException, NullPointerException {
-        MainController.switchFunction(event, MainController.ReceptionistPatientInfo);
-    }
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 

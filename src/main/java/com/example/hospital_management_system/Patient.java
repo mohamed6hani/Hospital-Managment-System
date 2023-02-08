@@ -9,7 +9,7 @@ public class Patient extends Person{
         super(username, password);
     }
 
-    private String Patientlogin = "SELECT count(1) FROM Patient WHERE patientUsername = '"
+    private final String Patientlogin = "SELECT count(1) FROM Patient WHERE patientUsername = '"
     + username +"' AND patientPassword = '" + password +"'";
     
     public Patient(){}

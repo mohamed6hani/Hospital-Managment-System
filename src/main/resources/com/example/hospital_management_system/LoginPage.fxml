@@ -4,7 +4,9 @@
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -25,6 +27,11 @@
       <Label fx:id="roleL" layoutX="229.0" layoutY="215.0" text="Role" />
       <Button layoutX="21.0" layoutY="353.0" mnemonicParsing="false" onAction="#reload" prefHeight="25.0" prefWidth="63.0" text="Reload" />
       <Label fx:id="errorMessege" layoutX="230.0" layoutY="270.0" prefHeight="17.0" prefWidth="120.0" textFill="RED" />
-      <Label fx:id="errorLoginButton" layoutX="189.0" layoutY="357.0" prefHeight="17.0" prefWidth="241.0" textFill="RED" />
+      <Label fx:id="errorLoginButton" layoutX="190.0" layoutY="347.0" prefHeight="17.0" prefWidth="241.0" textFill="RED" />
+      <ProgressBar fx:id="progressBar" layoutX="210.0" layoutY="369.0" prefWidth="200.0" progress="0.0">
+         <effect>
+            <ColorAdjust hue="-0.38" />
+         </effect>
+      </ProgressBar>
    </children>
 </AnchorPane>

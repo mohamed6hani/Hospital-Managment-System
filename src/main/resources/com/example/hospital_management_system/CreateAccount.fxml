@@ -8,6 +8,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
@@ -18,7 +19,6 @@
             <Image url="@../Pics/waveblu.jpg" />
          </image>
       </ImageView>
-      <ChoiceBox fx:id="role" layoutX="315.0" layoutY="121.0" prefWidth="150.0" />
       <Label layoutX="53.0" layoutY="104.0" text="Username" />
       <Label layoutX="54.0" layoutY="172.0" text="Email" />
       <Button layoutX="14.0" layoutY="420.0" mnemonicParsing="false" onAction="#switchToFinance" prefHeight="25.0" prefWidth="79.0" style="-fx-background-color: #44b7e4; -fx-border-color: black;" text="Back">
@@ -36,7 +36,6 @@
             <Font name="System Bold" size="25.0" />
          </font>
       </Text>
-      <Label layoutX="315.0" layoutY="102.0" text="Role" />
       <Button fx:id="create" layoutX="621.0" layoutY="420.0" mnemonicParsing="false" onAction="#Create" prefHeight="25.0" prefWidth="79.0" style="-fx-background-color: #44b7e4; -fx-border-color: black;" text="Create">
          <font>
             <Font name="System Bold" size="13.0" />
@@ -46,8 +45,7 @@
       <Label fx:id="errorPassword" layoutX="213.0" layoutY="248.0" prefHeight="17.0" prefWidth="173.0" textFill="RED" />
       <Label fx:id="errorEmail" layoutX="213.0" layoutY="198.0" prefHeight="17.0" prefWidth="173.0" textFill="RED" />
       <Label fx:id="errorPhoneNumber" layoutX="213.0" layoutY="293.0" prefHeight="17.0" prefWidth="173.0" textFill="RED" />
-      <Label fx:id="errorRole" layoutX="315.0" layoutY="152.0" prefHeight="17.0" prefWidth="150.0" textFill="RED" />
-      <Label fx:id="clabel" layoutX="533.0" layoutY="390.0" prefHeight="17.0" prefWidth="192.0" />
+      <Label fx:id="label" layoutX="533.0" layoutY="390.0" prefHeight="17.0" prefWidth="192.0" />
       <TextField fx:id="Salary" layoutX="577.0" layoutY="117.0" />
       <Label layoutX="55.0" layoutY="55.0" text="Name" />
       <TextField fx:id="name" layoutX="54.0" layoutY="75.0" />
@@ -56,7 +54,6 @@
       <Label layoutX="578.0" layoutY="42.0" text="Specialize" />
       <Label layoutX="58.0" layoutY="315.0" text="ID" />
       <Label layoutX="580.0" layoutY="97.0" text="Salary" />
-      <Button fx:id="action" layoutX="476.0" layoutY="120.0" mnemonicParsing="false" onAction="#action" prefHeight="25.0" prefWidth="79.0" style="-fx-background-color: white; -fx-border-color: black; -fx-background-radius: 10; -fx-border-radius: 30;" text="Action" />
       <ChoiceBox fx:id="GenderBox" layoutX="54.0" layoutY="383.0" prefWidth="150.0" />
       <Label layoutX="54.0" layoutY="364.0" text="Gender" />
       <Label fx:id="errorName" layoutX="213.0" layoutY="78.0" prefHeight="17.0" prefWidth="173.0" textFill="RED" />
@@ -73,5 +70,18 @@
       <Label fx:id="errorPatientIssue" layoutX="561.0" layoutY="293.0" prefHeight="17.0" prefWidth="173.0" textFill="RED" />
       <Label layoutX="580.0" layoutY="315.0" text="Address" />
       <Label fx:id="errorAddress" layoutX="559.0" layoutY="364.0" prefHeight="17.0" prefWidth="173.0" textFill="RED" />
+      <Pane fx:id="paneBlack" opacity="0.4" prefHeight="463.0" prefWidth="744.0" style="-fx-background-color: black;" />
+      <Pane fx:id="pane" layoutX="-5.0" layoutY="-4.0" prefHeight="470.0" prefWidth="750.0">
+         <children>
+            <ChoiceBox fx:id="role" layoutX="272.0" layoutY="210.0" prefWidth="150.0" />
+            <Label fx:id="roleL" layoutX="272.0" layoutY="151.0" text="Role">
+               <font>
+                  <Font name="System Bold" size="31.0" />
+               </font>
+            </Label>
+            <Button fx:id="action" layoutX="433.0" layoutY="209.0" mnemonicParsing="false" onAction="#action" prefHeight="25.0" prefWidth="79.0" style="-fx-background-color: white; -fx-border-color: black; -fx-background-radius: 10; -fx-border-radius: 30;" text="Action" />
+            <Label fx:id="errorRole" layoutX="272.0" layoutY="243.0" prefHeight="17.0" prefWidth="150.0" textFill="RED" />
+         </children>
+      </Pane>
    </children>
 </AnchorPane>

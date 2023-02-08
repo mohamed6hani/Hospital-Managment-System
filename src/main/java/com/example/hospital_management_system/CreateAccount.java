@@ -7,6 +7,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
 public class CreateAccount implements Initializable{
@@ -21,6 +22,12 @@ public class CreateAccount implements Initializable{
 
     @FXML
     private Button create;
+    @FXML
+    private Label roleL;
+    @FXML
+    private Pane pane;
+    @FXML
+    private Pane paneBlack;
     @FXML
     private Button action;
    
@@ -72,14 +79,14 @@ public class CreateAccount implements Initializable{
     @FXML
     private Label errorSpecialize;
     @FXML
-    private Label clabel;
+    private Label label;
 
 
-    final String roles[] = {"Patient", "Doctor", "Nurse", "Receptionist", "Finance"};
+    final String[] roles = {"Patient", "Doctor", "Nurse", "Receptionist", "Finance"};
 
-    final String gender[] = {"Male", "Female"};
+    final String[] gender = {"Male", "Female"};
 
-    final String BloodType[] = {"A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"};
+    final String[] BloodType = {"A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"};
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -92,90 +99,91 @@ public class CreateAccount implements Initializable{
         MainController.switchFunction(event, MainController.FinancePage);
     }
 
-    public boolean isEmpty(Boolean isBoolean, Label error, String errorMessages){
+    public void isEmpty(Boolean isBoolean, Label error, String errorMessages){
         if(isBoolean){
             error.setOpacity(1);
             error.setText(errorMessages);
-            return true;
+            return;
         }
-        if(!isBoolean){
-            error.setOpacity(0);
-        }
-        
-        return false;
+        error.setOpacity(0);
+
     }
-    public boolean ifThe(String notSelected, Label error, String messeges) {
+    public void ifThe(String notSelected, Label error, String messages) {
 
         if (notSelected == null) {
             error.setOpacity(1);
-            error.setText(messeges);
-            return true;
+            error.setText(messages);
+            return;
         }
-        if (notSelected != null) {
-            error.setOpacity(0);
-        }
+        error.setOpacity(0);
 
-        return false;
     }
 
     public void action(){
         String person = role.getValue();
-        action.setOpacity(0);
-        action.setDisable(true);
-        role.setOpacity(0);
-        role.setDisable(true);
-        if(person == "Doctor"){
-            availablityForDoctors();
+        if (person != null) {
+            action.setOpacity(0);
+            action.setDisable(true);
+            role.setOpacity(0);
+            role.setDisable(true);
+            roleL.setOpacity(0);
+            pane.setDisable(true);
+            paneBlack.setOpacity(0);
+            paneBlack.setDisable(true);
+
+            if(person.equals("Doctor")){
+                availabilityForDoctors();
+            }
+            if(person.equals("Patient")){
+                availabilityForPatients();
+            }
+            if(person.equals("Nurse")){
+                availabilityForNurse();
+            }
+            if(person.equals("Receptionist")){
+                availabilityForReceptionist();
+            }
+            if (person.equals("Finance")) {
+                availabilityForFinance();
+            }
         }
-        if(person == "Patient"){
-            availablityForPatients();
+        else {
+            errorRole.setText("Please choose a role!");
         }
-        if(person == "Nurse"){
-            availablityForNurse();
-        }
-        if(person == "Receptionist"){
-            availablityForReceptionist();
-        }
-        if (person == "Finance") {
-            availablityForFinance();
-        }
+
         
 }
     public void Create(){
         String Role = role.getValue();
-        if(Role == "Patient"){
+        if(Role.equals("Patient")){
             if(!checkErrorsForPatients()){
                 PatientCreate();
             }
         }
-        if(Role == "Doctor"){
+        if(Role.equals("Doctor")){
             if(!checkErrorsForDoctors()){
                 doctorCreate();
             }
         }
-        if(Role == "Nurse"){
+        if(Role.equals("Nurse")){
             if(!checkErrorsForNurse()){
                 NurseCreate();
             }
         }
-        if(Role == "Finance"){
+        if(Role.equals("Finance")){
             if(!checkErrorsForFinance()){
                 FinanceCreate();
             }
         }
-        if (Role == "Receptionist"){
+        if (Role.equals("Receptionist")){
             if(!checkErrorsForReceptionist()){
                 ReceptionistCreate();
             }
         }
     }
-    public boolean person(String Person, String Role){
+    // ============================================ Availability ===================================================== //
 
-        return false;
-    }
-    // ============================================ Availablity ===================================================== //
-
-    public void availablityForDoctors(){
+    public void availabilityForDoctors(){
         bloodBox.setOpacity(0.5);
         bloodBox.setDisable(true);
 
@@ -187,14 +195,14 @@ public class CreateAccount implements Initializable{
 
     }
 
-    public void availablityForPatients(){
+    public void availabilityForPatients(){
         specialize.setOpacity(0.5);
         specialize.setDisable(true);
 
         Salary.setOpacity(0.5);
         Salary.setDisable(true);
     }
-    public void availablityForFinance(){
+    public void availabilityForFinance(){
         bloodBox.setOpacity(0.5);
         bloodBox.setDisable(true);
 
@@ -211,7 +219,7 @@ public class CreateAccount implements Initializable{
         specialize.setDisable(true);
         
     }
-    public void availablityForReceptionist(){
+    public void availabilityForReceptionist(){
         bloodBox.setOpacity(0.5);
         bloodBox.setDisable(true);
 
@@ -228,7 +236,7 @@ public class CreateAccount implements Initializable{
         specialize.setDisable(true);
         
     }
-    public void availablityForNurse(){
+    public void availabilityForNurse(){
         bloodBox.setOpacity(0.5);
         bloodBox.setDisable(true);
 
@@ -246,81 +254,76 @@ public class CreateAccount implements Initializable{
 
     // ============================================= CREATE ACCOUNTS ================================================= //
 
-    public boolean doctorCreate(){
+    public void doctorCreate(){
         Doctor d = new Doctor();
         if(d.DoctorCreateAcc(id.getText(), name.getText(), GenderBox.getValue(), Email.getText(), Password.getText(), PhoneNo.getText(), 
         Username.getText(), Salary.getText(), specialize.getText())){
 
-            clabel.setTextFill(Color.GREEN);
-            clabel.setText("Doctor Successfully Added!");
+            label.setTextFill(Color.GREEN);
+            label.setText("Doctor Successfully Added!");
         }
         else{
-            clabel.setTextFill(Color.RED);
-            clabel.setText("Failed...");
+            label.setTextFill(Color.RED);
+            label.setText("Failed...");
         }
-        return false;
     }
 
-    public boolean PatientCreate(){
+    public void PatientCreate(){
         Patient p = new Patient();
         if(p.PatientCreateAcc(id.getText(), name.getText(), GenderBox.getValue(), Email.getText(), Password.getText(), PhoneNo.getText(), 
         Username.getText(), Address.getText(), patientIssue.getText(), bloodBox.getValue())){
 
-            clabel.setTextFill(Color.GREEN);
-            clabel.setText("Patient Successfully Added!");
+            label.setTextFill(Color.GREEN);
+            label.setText("Patient Successfully Added!");
         }
         else{
-            clabel.setTextFill(Color.RED);
-            clabel.setText("Failed...");
+            label.setTextFill(Color.RED);
+            label.setText("Failed...");
         }
-        return false;
     }
-    public boolean NurseCreate(){
+    public void NurseCreate(){
         Nurse n = new Nurse();
         if(n.NurseCreateAccount(id.getText(), name.getText(), GenderBox.getValue(), Email.getText(), Username.getText(),
         Password.getText(), PhoneNo.getText(), Salary.getText())){
 
-            clabel.setTextFill(Color.GREEN);
-            clabel.setText("Nurse Successfully Added!");
+            label.setTextFill(Color.GREEN);
+            label.setText("Nurse Successfully Added!");
         }
         else{
-            clabel.setTextFill(Color.RED);
-            clabel.setText("Failed...");
+            label.setTextFill(Color.RED);
+            label.setText("Failed...");
         }
-        return false;
-    
+
     }
 
-    public boolean ReceptionistCreate(){
+    public void ReceptionistCreate(){
         Reception r = new Reception();
         if(r.ReceptionistCreateAccount(id.getText(), name.getText(), Email.getText(), Username.getText(),
         Password.getText(), GenderBox.getValue(), PhoneNo.getText())){
 
-            clabel.setTextFill(Color.GREEN);
-            clabel.setText("Receptionist Successfully Added!");
+            label.setTextFill(Color.GREEN);
+            label.setText("Receptionist Successfully Added!");
         }
         else{
-            clabel.setTextFill(Color.RED);
-            clabel.setText("Failed...");
+            label.setTextFill(Color.RED);
+            label.setText("Failed...");
         }
-        return false;
-    
+
     }
 
-    public boolean FinanceCreate(){
+    public void FinanceCreate(){
         Finance f = new Finance();
         if(f.FinanceCreateAccount(id.getText(), name.getText(), Username.getText(),
         Password.getText(), Email.getText(), GenderBox.getValue(), PhoneNo.getText())){
 
-            clabel.setTextFill(Color.GREEN);
-            clabel.setText("Finance Successfully Added!");
+            label.setTextFill(Color.GREEN);
+            label.setText("Finance Successfully Added!");
         }
         else{
-            clabel.setTextFill(Color.RED);
-            clabel.setText("Failed...");
+            label.setTextFill(Color.RED);
+            label.setText("Failed...");
         }
-        return false;
-    
+
     }
     
     // =========================================== CHECKS FOR ERRORS ================================================ //

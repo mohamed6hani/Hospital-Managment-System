@@ -10,24 +10,24 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hospital_management_system.FinanceF">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="439.0" prefWidth="676.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hospital_management_system.FinanceF">
    <children>
-      <ImageView fitHeight="400.0" fitWidth="600.0">
+      <ImageView fitHeight="439.0" fitWidth="676.0">
          <image>
             <Image url="@../Pics/waveblu.jpg" />
          </image>
       </ImageView>
-      <Pane layoutX="23.0" layoutY="49.0" prefHeight="292.0" prefWidth="561.0" style="-fx-background-color: #DEDEDE;">
+      <Pane layoutX="23.0" layoutY="49.0" prefHeight="332.0" prefWidth="639.0" style="-fx-background-color: #DEDEDE;">
          <children>
-            <TableView prefHeight="292.0" prefWidth="561.0">
+            <TableView fx:id="table_info" prefHeight="332.0" prefWidth="639.0">
               <columns>
-                <TableColumn prefWidth="44.0" text="ID" />
-                <TableColumn prefWidth="70.0" text="Name" />
-                  <TableColumn prefWidth="94.0" text="Username" />
-                  <TableColumn prefWidth="126.0" text="Email" />
-                  <TableColumn minWidth="7.0" prefWidth="62.0" text="Gender" />
-                  <TableColumn prefWidth="65.0" text="Salary" />
-                  <TableColumn prefWidth="98.0" text="Delete" />
+                <TableColumn fx:id="col_id" prefWidth="61.0" text="financeID" />
+                <TableColumn fx:id="col_name" prefWidth="88.0" text="financeName" />
+                  <TableColumn fx:id="col_username" prefWidth="109.0" text="financeUsername" />
+                  <TableColumn fx:id="col_email" prefWidth="138.0" text="financeEmail" />
+                  <TableColumn fx:id="col_gender" minWidth="7.0" prefWidth="84.0" text="Gender" />
+                  <TableColumn fx:id="col_salary" prefWidth="94.0" text="financeSalary" />
+                  <TableColumn fx:id="col_remove" prefWidth="64.0" text="Delete" />
               </columns>
             </TableView>
          </children></Pane>
@@ -36,7 +36,7 @@
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
-      <Button layoutX="23.0" layoutY="352.0" mnemonicParsing="false" onAction="#switchToFinance" prefHeight="27.0" prefWidth="85.0" style="-fx-background-color: #44b7e4; -fx-border-color: black;" text="Back" textFill="#030303">
+      <Button layoutX="23.0" layoutY="391.0" mnemonicParsing="false" onAction="#switchToFinance" prefHeight="27.0" prefWidth="85.0" style="-fx-background-color: #44b7e4; -fx-border-color: black;" text="Back" textFill="#030303">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
