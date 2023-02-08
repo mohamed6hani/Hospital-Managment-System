@@ -8,7 +8,7 @@ public class Nurse extends Person{
         super(username, password);
     }
     Nurse(){}
-    private String nurselogin =  "SELECT count(1) FROM Nurse WHERE nurseUsername = '" 
+    private final String nurselogin =  "SELECT count(1) FROM Nurse WHERE nurseUsername = '"
     + Person.username + "' AND nursePassword = '" + this.password + "'";
 
     public String getNurselogin() {
@@ -26,21 +26,21 @@ public class Nurse extends Person{
     Connect db = new Connect();
     Connection con = db.getConnection();
     try{
-    String NurseCreateAcc= "INSERT INTO Patient VALUES ("
+    String NurseCreateAcc= "INSERT INTO Nurse VALUES ("
     + nurseID + ", '" + nurseName + "', '" + gender + "', '" + nurseEmail + "', '" + nurseUsername + "', '" 
-    + nursePassword + "'," + nursePhoneNo + ", '" + nurseSalary + ")";
+    + nursePassword + "'," + nursePhoneNo + ", " + nurseSalary + ")";
 
     Statement stmt = con.createStatement();
     stmt.executeUpdate(NurseCreateAcc);
     return true;
-    }
+     }
     catch(Exception E){
     E.printStackTrace();
     E.getCause();
-    }
+        }
     return false;
 
-    }
+        }
     }
 
 
