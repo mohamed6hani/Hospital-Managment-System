@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: Orders Service API
+  version: "0.1.0"
+servers:
+  - url: https://localhost:8443/orders
+paths:
+  /orders:
+    post:
+      summary: Create an order (lab/imaging/medication)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrder'
+      responses:
+        '200':
+          description: Order resource
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+  /orders/{id}:
+    get:
+      summary: Get order by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Order resource
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+components:
+  schemas:
+    CreateOrder:
+      type: object
+      required: [ patient_id, order_type ]
+      properties:
+        patient_id: { type: string }
+        encounter_id: { type: string }
+        order_type: { type: string, enum: [lab, imaging, medication] }
+        code: { type: string }
+        details: { type: object, additionalProperties: true }
+    Order:
+      type: object
+      properties:
+        id: { type: string }
+        status: { type: string }
+        patient_id: { type: string }
+        encounter_id: { type: string }
+        order_type: { type: string }
+        code: { type: string }
+        details: { type: object, additionalProperties: true }

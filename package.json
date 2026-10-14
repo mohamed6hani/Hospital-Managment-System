@@ -1,0 +1,29 @@
+{
+  "name": "hospital-management-system",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "apps/web"
+  ],
+  "scripts": {
+    "start": "docker compose --profile core up --build",
+    "start:search": "docker compose --profile core --profile search up --build",
+    "start:imaging": "docker compose --profile core --profile imaging up --build",
+    "start:full": "docker compose --profile full up --build",
+    "stop": "docker compose down --remove-orphans",
+    "dev": "npm run web:dev",
+    "web:dev": "npm --workspace apps/web run dev",
+    "web:build": "npm --workspace apps/web run build",
+    "web:start": "npm --workspace apps/web run start",
+    "lint": "npm exec --workspace hms-web -- tsc --noEmit",
+    "test": "npm --workspace patient-service run test -- --runInBand",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "description": "ClinicFlow hospital operations demo with a Next.js frontend and NestJS service scaffold.",
+  "engines": {
+    "node": ">=22 <27"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12"
+  }
+}

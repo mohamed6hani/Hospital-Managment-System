@@ -1,0 +1,6 @@
+tls:
+  stores:
+    default: {}
+  certificates:
+    - certFile: /certs/localhost.crt
+      keyFile: /certs/localhost.key

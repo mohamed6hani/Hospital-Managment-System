@@ -1,0 +1,526 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --page-gutter: clamp(1rem, 2vw, 2rem);
+  --bg-page: #f3f5f8;
+  --bg-app: #eef2f6;
+  --surface: #ffffff;
+  --surface-muted: #f7f9fc;
+  --surface-soft: #fbfcfe;
+  --border: #d9e1ea;
+  --border-strong: #c6d1de;
+  --text: #162231;
+  --text-muted: #5b6b7d;
+  --text-soft: #738295;
+  --accent: #315b84;
+  --accent-strong: #274a6c;
+  --accent-soft: #edf3f8;
+  --success-bg: #ebf5ef;
+  --success-border: #cfe1d6;
+  --success-text: #2a6a4d;
+  --warning-bg: #fbf3e6;
+  --warning-border: #ead9bb;
+  --warning-text: #8a5e1f;
+  --neutral-bg: #eef2f6;
+  --neutral-border: #d8e0e8;
+  --neutral-text: #536579;
+  --shadow-sm: 0 8px 20px -18px rgba(22, 34, 49, 0.28);
+  --shadow-md: 0 16px 32px -24px rgba(22, 34, 49, 0.22);
+  --bg-page-2: #edf1f5;
+  --bg-app-2: #f5f7fa;
+  --field-bg: #ffffff;
+  --field-arrow: var(--field-arrow);
+  --menu-active-border: #cad7e5;
+  --focus-ring: 0 0 0 3px rgba(49, 91, 132, 0.12);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg-page: #0c1421;
+  --bg-app: #0c1421;
+  --surface: #131d2c;
+  --surface-muted: #182335;
+  --surface-soft: #16202f;
+  --border: #263349;
+  --border-strong: #34465f;
+  --text: #e7edf4;
+  --text-muted: #a2b2c6;
+  --text-soft: #7e8fa4;
+  --accent: #6fa2d4;
+  --accent-strong: #8bb6de;
+  --accent-soft: #1a2c40;
+  --success-bg: #10241b;
+  --success-border: #1f4a35;
+  --success-text: #6cd39f;
+  --warning-bg: #291f12;
+  --warning-border: #574321;
+  --warning-text: #e0b578;
+  --neutral-bg: #182335;
+  --neutral-border: #34465f;
+  --neutral-text: #a2b2c6;
+  --shadow-sm: 0 8px 20px -18px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 16px 32px -24px rgba(0, 0, 0, 0.65);
+  --bg-page-2: #0a111c;
+  --bg-app-2: #101a2b;
+  --field-bg: #0f1826;
+  --field-arrow: rgba(226, 234, 244, 0.6);
+  --menu-active-border: #2f4763;
+  --focus-ring: 0 0 0 3px rgba(111, 162, 212, 0.25);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: clamp(14px, 0.3vw + 13px, 16px);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "IBM Plex Sans", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg-page) 0%, var(--bg-page-2) 100%);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li,
+td,
+th {
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-background {
+  background: linear-gradient(180deg, var(--bg-app-2) 0%, var(--bg-app) 100%);
+}
+
+.brand-head {
+  font-family: "IBM Plex Sans", "Trebuchet MS", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.micro-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.panel,
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.border-soft {
+  border-color: var(--border);
+}
+
+.shell-frame,
+.content-column {
+  position: relative;
+  z-index: 1;
+}
+
+.viewport-frame {
+  width: min(100%, calc(100vw - (var(--page-gutter) * 2)));
+  max-width: none;
+  margin-inline: auto;
+}
+
+.shell-frame > *,
+.content-column > *,
+.panel,
+.kpi-card,
+.table-shell {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sidebar-panel {
+  background: var(--surface);
+}
+
+@media (min-width: 1024px) {
+  .sidebar-panel {
+    position: sticky;
+    top: 1.25rem;
+    align-self: flex-start;
+  }
+}
+
+.nav-stack {
+  display: block;
+}
+
+.workspace-header,
+.hero-panel,
+.pricing-panel,
+.auth-card,
+.auth-showcase,
+.auth-form-panel,
+.feature-card,
+.pricing-card {
+  background: var(--surface);
+}
+
+.auth-showcase {
+  background: var(--surface-muted);
+}
+
+.feature-card,
+.pricing-card {
+  height: 100%;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.menu-item:hover {
+  background: var(--surface-muted);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.menu-item-active {
+  background: var(--accent-soft);
+  border-color: var(--menu-active-border);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.btn-primary,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 2.75rem;
+  padding: 0.66rem 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent-strong);
+  color: #ffffff;
+  box-shadow: 0 10px 18px -14px rgba(39, 74, 108, 0.48);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+}
+
+.btn-outline {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+
+.input,
+textarea.input,
+select.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.68rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.8rem;
+  background: var(--field-bg);
+  color: var(--text);
+  font-size: 0.92rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--text-soft);
+}
+
+select.input {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--field-arrow) 50%),
+    linear-gradient(135deg, var(--field-arrow) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) calc(50% - 2px),
+    calc(100% - 14px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.6rem;
+}
+
+.input:hover,
+textarea.input:hover,
+select.input:hover {
+  border-color: var(--border-strong);
+}
+
+.input:focus,
+textarea.input:focus,
+select.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.table-shell {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.data-table tbody tr:hover {
+  background: var(--surface-soft);
+}
+
+.kpi-card {
+  padding: 1rem;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kpi-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-value {
+  margin-top: 0.35rem;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-paid,
+.status-completed {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.status-unpaid,
+.status-urgent,
+.status-low {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.status-progress,
+.status-scheduled {
+  background: var(--neutral-bg);
+  border-color: var(--neutral-border);
+  color: var(--neutral-text);
+}
+
+.reveal-up {
+  animation: revealUp 0.18s ease both;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .panel,
+  .kpi-card,
+  .table-shell {
+    border-radius: 0.9rem;
+  }
+
+  .btn-primary,
+  .btn-outline,
+  .input,
+  textarea.input,
+  select.input {
+    min-height: 2.65rem;
+  }
+
+  .header-actions {
+    justify-content: flex-start;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 0.75rem 0.8rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .shell-frame {
+    gap: 1rem;
+  }
+
+  .header-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+
+  .micro-label {
+    font-size: 0.68rem;
+  }
+
+  .table-shell {
+    border-radius: 0.85rem;
+  }
+}
+
+/* Dark-mode remaps for the few hardcoded Tailwind text utilities the pages use.
+   Everything else themes automatically through the CSS custom properties above. */
+:root[data-theme="dark"] .text-slate-900,
+:root[data-theme="dark"] .text-slate-800 {
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .text-slate-700,
+:root[data-theme="dark"] .text-slate-600 {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .text-slate-500 {
+  color: var(--text-soft);
+}
+
+:root[data-theme="dark"] .text-red-700 {
+  color: #fca5a5;
+}
+
+/* Compact icon button used for the theme toggle. */
+.theme-toggle {
+  min-width: 2.75rem;
+  padding-inline: 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* Animate the switch. These surfaces have no transition of their own, so this
+   only fires on toggle — the pre-paint theme script means it never runs on load. */
+.app-background,
+.panel,
+.kpi-card,
+.sidebar-panel,
+.workspace-header,
+.hero-panel,
+.pricing-panel,
+.auth-card,
+.auth-showcase,
+.auth-form-panel,
+.feature-card,
+.pricing-card,
+.table-shell,
+.data-table th,
+.status-pill {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}

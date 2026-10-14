@@ -1,0 +1,88 @@
+openapi: 3.0.3
+info:
+  title: Patient Service API
+  version: "0.1.0"
+servers:
+  - url: https://localhost:8443/patient
+paths:
+  /patient:
+    post:
+      summary: Create or deduplicate patient
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePatient'
+      responses:
+        '200':
+          description: Patient resource
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Patient' }
+  /patient/{id}:
+    get:
+      summary: Get patient by UUID
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Patient resource
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Patient' }
+  /patient/mrn/{mrn}:
+    get:
+      summary: Get patient by MRN
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: mrn
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Patient resource
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Patient' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    CreatePatient:
+      type: object
+      required: [ mrn ]
+      properties:
+        mrn: { type: string }
+        national_id: { type: string }
+        first_name: { type: string }
+        last_name: { type: string }
+        gender: { type: string, enum: [male, female, other, unknown] }
+        birth_date: { type: string, format: date }
+        phone: { type: string }
+        email: { type: string, format: email }
+        address: { type: object, additionalProperties: true }
+        insurance: { type: object, additionalProperties: true }
+    Patient:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        mrn: { type: string }
+        national_id: { type: string }
+        first_name: { type: string }
+        last_name: { type: string }
+        gender: { type: string }
+        birth_date: { type: string, format: date }
+        phone: { type: string }
+        email: { type: string, format: email }
+        address: { type: object, additionalProperties: true }
+        insurance: { type: object, additionalProperties: true }

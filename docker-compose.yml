@@ -1,0 +1,489 @@
+x-node-healthcheck: &node-healthcheck
+  test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
+  interval: 20s
+  timeout: 5s
+  start_period: 20s
+  retries: 5
+
+services:
+  traefik:
+    image: traefik:2.10
+    profiles: ["core", "search", "imaging", "full"]
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.file.filename=/traefik_dynamic.yml
+      - --entrypoints.websecure.address=:8443
+      - --api.dashboard=true
+      - --ping=true
+      - --serversTransport.insecureSkipVerify=true
+      - --log.level=INFO
+    ports:
+      - "${HMS_TRAEFIK_PORT:-8443}:8443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./infra/tls:/certs:ro
+      - ./infra/traefik/traefik_dynamic.yml:/traefik_dynamic.yml:ro
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.dashboard.rule=PathPrefix(`/dashboard`)
+      - traefik.http.routers.dashboard.service=api@internal
+      - traefik.http.routers.dashboard.entrypoints=websecure
+      - traefik.http.routers.dashboard.tls=true
+      - traefik.http.routers.dashboard.middlewares=strip-dashboard
+      - traefik.http.middlewares.strip-dashboard.stripprefix.prefixes=/dashboard
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 20s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+    networks: [hms]
+
+  nats:
+    image: nats:2.10-alpine
+    profiles: ["core", "full"]
+    command: ["-js", "-m", "8222"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8222/healthz >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+    networks: [hms]
+
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["core", "full"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hms}
+      POSTGRES_DB: ${POSTGRES_DB:-hms_core}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hms} -d ${POSTGRES_DB:-hms_core}"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+    networks: [hms]
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["core", "full"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+    networks: [hms]
+
+  minio:
+    image: minio/minio:latest
+    profiles: ["search", "full"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minio123}
+    command: server /data --console-address ":9001"
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9000/minio/health/live >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+    networks: [hms]
+
+  opensearch:
+    image: opensearchproject/opensearch:2
+    profiles: ["search", "full"]
+    environment:
+      discovery.type: single-node
+      plugins.security.disabled: "true"
+      OPENSEARCH_JAVA_OPTS: ${OPENSEARCH_JAVA_OPTS:--Xms512m -Xmx512m}
+    ports:
+      - "${OPENSEARCH_PORT:-9200}:9200"
+    mem_limit: 1g
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9200 >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 8
+    networks: [hms]
+
+  dashboards:
+    image: opensearchproject/opensearch-dashboards:2
+    profiles: ["search", "full"]
+    environment:
+      OPENSEARCH_HOSTS: http://opensearch:9200
+    ports:
+      - "${DASHBOARDS_PORT:-5601}:5601"
+    depends_on:
+      opensearch:
+        condition: service_healthy
+    mem_limit: 512m
+    cpus: 0.75
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.dashboards.rule=PathPrefix(`/dashboards`)
+      - traefik.http.routers.dashboards.entrypoints=websecure
+      - traefik.http.routers.dashboards.tls=true
+      - traefik.http.services.dashboards.loadbalancer.server.port=5601
+
+  fhir:
+    image: hapiproject/hapi:latest
+    profiles: ["imaging", "full"]
+    environment:
+      hapi.fhir.allow_cascading_deletes: "true"
+      hapi.fhir.allow_external_references: "true"
+    mem_limit: 768m
+    cpus: 1.0
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.fhir.rule=PathPrefix(`/fhir`)
+      - traefik.http.routers.fhir.entrypoints=websecure
+      - traefik.http.routers.fhir.tls=true
+      - traefik.http.services.fhir.loadbalancer.server.port=8080
+
+  orthanc:
+    image: orthancteam/orthanc
+    profiles: ["imaging", "full"]
+    environment:
+      ORTHANC__Name: HMS Orthanc
+      ORTHANC__RemoteAccessAllowed: "true"
+      ORTHANC__AuthenticationEnabled: "false"
+    mem_limit: 384m
+    cpus: 0.5
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.orthanc.rule=PathPrefix(`/orthanc`)
+      - traefik.http.routers.orthanc.entrypoints=websecure
+      - traefik.http.routers.orthanc.tls=true
+      - traefik.http.services.orthanc.loadbalancer.server.port=8042
+
+  ohif:
+    image: ohif/app:latest
+    profiles: ["imaging", "full"]
+    mem_limit: 384m
+    cpus: 0.5
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.ohif.rule=PathPrefix(`/ohif`)
+      - traefik.http.routers.ohif.entrypoints=websecure
+      - traefik.http.routers.ohif.tls=true
+      - traefik.http.services.ohif.loadbalancer.server.port=80
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: auth-service
+    profiles: ["core", "full"]
+    environment:
+      NATS_URL: nats://nats:4222
+      JWT_SECRET: ${JWT_SECRET:-dev}
+      OPENSEARCH_URL: http://opensearch:9200
+    depends_on:
+      nats:
+        condition: service_healthy
+    healthcheck: *node-healthcheck
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.auth.rule=PathPrefix(`/auth`)
+      - traefik.http.routers.auth.entrypoints=websecure
+      - traefik.http.routers.auth.tls=true
+      - traefik.http.services.auth.loadbalancer.server.port=3000
+
+  audit-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: audit-service
+    profiles: ["core", "full"]
+    environment:
+      OPENSEARCH_URL: http://opensearch:9200
+    healthcheck: *node-healthcheck
+    networks: [hms]
+
+  patient-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: patient-service
+    profiles: ["core", "full"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-hms}:${POSTGRES_PASSWORD:-hms}@postgres:5432/${POSTGRES_DB:-hms_core}
+      NATS_URL: nats://nats:4222
+      REDIS_HOST: redis
+      AUDIT_URL: http://audit-service:3000/audit
+      JWT_SECRET: ${JWT_SECRET:-dev}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      audit-service:
+        condition: service_healthy
+    healthcheck: *node-healthcheck
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.patient.rule=PathPrefix(`/patient`)
+      - traefik.http.routers.patient.entrypoints=websecure
+      - traefik.http.routers.patient.tls=true
+      - traefik.http.services.patient.loadbalancer.server.port=3000
+
+  encounter-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: encounter-service
+    profiles: ["core", "full"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-hms}:${POSTGRES_PASSWORD:-hms}@postgres:5432/${POSTGRES_DB:-hms_core}
+      NATS_URL: nats://nats:4222
+      AUDIT_URL: http://audit-service:3000/audit
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+      audit-service:
+        condition: service_healthy
+    healthcheck: *node-healthcheck
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.encounter.rule=PathPrefix(`/encounter`)
+      - traefik.http.routers.encounter.entrypoints=websecure
+      - traefik.http.routers.encounter.tls=true
+      - traefik.http.services.encounter.loadbalancer.server.port=3000
+
+  orders-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: orders-service
+    profiles: ["core", "full"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-hms}:${POSTGRES_PASSWORD:-hms}@postgres:5432/${POSTGRES_DB:-hms_core}
+      NATS_URL: nats://nats:4222
+      AUDIT_URL: http://audit-service:3000/audit
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+      audit-service:
+        condition: service_healthy
+    healthcheck: *node-healthcheck
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.orders.rule=PathPrefix(`/orders`)
+      - traefik.http.routers.orders.entrypoints=websecure
+      - traefik.http.routers.orders.tls=true
+      - traefik.http.services.orders.loadbalancer.server.port=3000
+
+  lab-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: lab-service
+    profiles: ["core", "full"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-hms}:${POSTGRES_PASSWORD:-hms}@postgres:5432/${POSTGRES_DB:-hms_core}
+      NATS_URL: nats://nats:4222
+      AUDIT_URL: http://audit-service:3000/audit
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+      audit-service:
+        condition: service_healthy
+    healthcheck: *node-healthcheck
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.lab.rule=PathPrefix(`/lab`)
+      - traefik.http.routers.lab.entrypoints=websecure
+      - traefik.http.routers.lab.tls=true
+      - traefik.http.services.lab.loadbalancer.server.port=3000
+
+  pharmacy-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: pharmacy-service
+    profiles: ["core", "full"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-hms}:${POSTGRES_PASSWORD:-hms}@postgres:5432/${POSTGRES_DB:-hms_core}
+      NATS_URL: nats://nats:4222
+      AUDIT_URL: http://audit-service:3000/audit
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+      audit-service:
+        condition: service_healthy
+    healthcheck: *node-healthcheck
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.pharmacy.rule=PathPrefix(`/pharmacy`)
+      - traefik.http.routers.pharmacy.entrypoints=websecure
+      - traefik.http.routers.pharmacy.tls=true
+      - traefik.http.services.pharmacy.loadbalancer.server.port=3000
+
+  billing-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: billing-service
+    profiles: ["core", "full"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-hms}:${POSTGRES_PASSWORD:-hms}@postgres:5432/${POSTGRES_DB:-hms_core}
+      NATS_URL: nats://nats:4222
+      AUDIT_URL: http://audit-service:3000/audit
+    depends_on:
+      postgres:
+        condition: service_healthy
+      nats:
+        condition: service_healthy
+      audit-service:
+        condition: service_healthy
+    healthcheck: *node-healthcheck
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.billing.rule=PathPrefix(`/billing`)
+      - traefik.http.routers.billing.entrypoints=websecure
+      - traefik.http.routers.billing.tls=true
+      - traefik.http.services.billing.loadbalancer.server.port=3000
+
+  analytics-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: analytics-service
+    profiles: ["search", "full"]
+    environment:
+      MINIO_URL: http://minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-minio}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minio123}
+    depends_on:
+      minio:
+        condition: service_healthy
+    healthcheck: *node-healthcheck
+    networks: [hms]
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: notification-service
+    profiles: ["core", "full"]
+    environment:
+      NATS_URL: nats://nats:4222
+    depends_on:
+      nats:
+        condition: service_healthy
+    healthcheck: *node-healthcheck
+    networks: [hms]
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: api-gateway
+    profiles: ["core", "full"]
+    environment:
+      SERVICES_BASE_URL: http://localhost
+      NATS_URL: nats://nats:4222
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      patient-service:
+        condition: service_healthy
+      encounter-service:
+        condition: service_healthy
+      orders-service:
+        condition: service_healthy
+      lab-service:
+        condition: service_healthy
+      pharmacy-service:
+        condition: service_healthy
+      billing-service:
+        condition: service_healthy
+    healthcheck: *node-healthcheck
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.gateway.rule=PathPrefix(`/gateway`)
+      - traefik.http.routers.gateway.entrypoints=websecure
+      - traefik.http.routers.gateway.tls=true
+      - traefik.http.services.gateway.loadbalancer.server.port=3000
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORKSPACE: hms-web
+    profiles: ["core", "full"]
+    environment:
+      PORT: 3000
+    ports:
+      - "${HMS_WEB_PORT:-4400}:3000"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000').then((r) => process.exit(r.status < 500 ? 0 : 1)).catch(() => process.exit(1))\""]
+      interval: 20s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    networks: [hms]
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.web.rule=PathPrefix(`/web`)
+      - traefik.http.routers.web.entrypoints=websecure
+      - traefik.http.routers.web.tls=true
+      - traefik.http.services.web.loadbalancer.server.port=3000
+
+volumes:
+  pgdata: {}
+  minio: {}
+
+networks:
+  hms: {}

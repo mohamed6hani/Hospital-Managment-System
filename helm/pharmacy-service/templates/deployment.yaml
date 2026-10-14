@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: {{ include "pharmacy-service.fullname" . }} }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: {{ include "pharmacy-service.name" . }} } }
+  template:
+    metadata: { labels: { app: {{ include "pharmacy-service.name" . }} } }
+    spec:
+      containers:
+      - name: app
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        ports: [ {{"containerPort": {{ .Values.service.port }} }} ]
+        env:
+        {{- range .Values.env }}
+        - name: {{ .name }}
+          value: "{{ .value }}"
+        {{- end }}
